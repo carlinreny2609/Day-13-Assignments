@@ -1,0 +1,71 @@
+package Seleniumpractise;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class day13_Basic_Controls {
+
+	public static void main(String[] Args) throws InterruptedException {
+
+		WebDriver driver = new ChromeDriver();
+
+		driver.get("https://www.hyrtutorials.com/p/basic-controls.html");
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+		driver.manage().window().maximize();
+
+		js.executeScript("window.scrollBy(0,800)");
+
+		WebElement First_Name = driver.findElement(By.id("firstName"));
+
+		First_Name.sendKeys("Carlin");
+
+		WebElement Last_Name = driver.findElement(By.id("lastName"));
+
+		Last_Name.sendKeys("Reny");
+
+		WebElement Gender_Radio = driver.findElement(By.id("femalerb"));
+
+		Gender_Radio.click();
+
+		WebElement Language = driver.findElement(By.id("englishchbx"));
+
+		Language.click();
+
+		WebElement Email = driver.findElement(By.id("email"));
+
+		Email.sendKeys("test@gmail.com");
+
+		WebElement password = driver.findElement(By.id("password"));
+
+		password.sendKeys("12345");
+
+		WebElement Register = driver.findElement(By.id("registerbtn"));
+
+		Register.click();
+
+		WebElement Registration_success = driver.findElement(By.xpath("//label[@id='msg']"));
+
+		if ((Registration_success).isDisplayed()) {
+
+			System.out.print("You are successfully registered");
+
+		} else {
+
+			System.out.print("Not registered");
+		}
+
+		WebElement Clear = driver.findElement(By.id("clearbtn"));
+
+		Clear.click();
+		
+		System.out.print("All values cleared");
+
+	}
+}
+
+// driver.close();
